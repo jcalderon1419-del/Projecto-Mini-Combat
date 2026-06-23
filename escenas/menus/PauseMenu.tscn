@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b1hxlw7paihoa"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1838587971]
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1416918691]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TituloPausa" type="Label" parent="Fondo" unique_id=1285978213]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Botones" type="VBoxContainer" parent="Fondo" unique_id=1780068125]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BtnReanudar" type="Button" parent="Fondo/Botones" unique_id=2027013864]
+layout_mode = 2
+
+[node name="BtnOpciones" type="Button" parent="Fondo/Botones" unique_id=2105598396]
+layout_mode = 2
+
+[node name="BtnMenuPrincipal" type="Button" parent="Fondo/Botones" unique_id=929774325]
+layout_mode = 2

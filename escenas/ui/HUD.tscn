@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://ua8a7uao0ns1"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1091476751]
+
+[node name="Contenedor" type="Control" parent="." unique_id=1081141444]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BarraVida" type="ProgressBar" parent="Contenedor" unique_id=1077629993]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 47.0
+value = 100.0
+
+[node name="TextoVida" type="Label" parent="Contenedor" unique_id=481097671]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 48.0
+offset_right = 90.0
+offset_bottom = 71.0
+text = "100 / 100"
+
+[node name="Municion" type="Label" parent="Contenedor" unique_id=1631876754]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -90.0
+offset_right = -114.0
+offset_bottom = -62.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "30 / 120"
+
+[node name="Mira" type="TextureRect" parent="Contenedor" unique_id=1194768788]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Kills" type="Label" parent="Contenedor" unique_id=868829174]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 70.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 16
+text = "Kills: 0"
+
+[node name="NombreArma" type="Label" parent="Contenedor" unique_id=960400653]
+layout_mode = 0
+offset_left = 1054.0
+offset_top = 47.0
+offset_right = 1106.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 16
+text = "Pistola
+"

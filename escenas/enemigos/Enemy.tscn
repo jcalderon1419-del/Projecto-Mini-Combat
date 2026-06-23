@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dp5xf8766l6bp"]
+
+[ext_resource type="Script" uid="uid://w5q1xluj50ay" path="res://scripts/enemigos/Enemy.gd" id="1_ftq4w"]
+[ext_resource type="Script" uid="uid://bhc4i1jsgjfgw" path="res://scripts/enemigos/EnemyHealth.gd" id="2_nh1hg"]
+[ext_resource type="Script" uid="uid://eik0q2641w7j" path="res://scripts/enemigos/EnemyAI.gd" id="3_13gpq"]
+[ext_resource type="Script" uid="uid://cbd7goml8ucwp" path="res://scripts/enemigos/EnemyMovement.gd" id="4_t66qc"]
+[ext_resource type="Script" uid="uid://cynwhkdwsdfho" path="res://scripts/enemigos/EnemyAttack.gd" id="5_tvou6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tcfah"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_eg36x"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tcfah"]
+radius = 15.0
+
+[node name="Enemy" type="CharacterBody3D" unique_id=969320919]
+script = ExtResource("1_ftq4w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=462208493]
+shape = SubResource("CapsuleShape3D_tcfah")
+
+[node name="Modelo" type="Node3D" parent="." unique_id=1116258356]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Modelo" unique_id=439604165]
+mesh = SubResource("CapsuleMesh_eg36x")
+
+[node name="Componentes" type="Node3D" parent="." unique_id=1387762846]
+
+[node name="Salud" type="Node" parent="Componentes" unique_id=1843413870]
+script = ExtResource("2_nh1hg")
+
+[node name="IA" type="Node" parent="Componentes" unique_id=632722086]
+script = ExtResource("3_13gpq")
+
+[node name="Movimiento" type="Node" parent="Componentes" unique_id=623836514]
+script = ExtResource("4_t66qc")
+
+[node name="Ataque" type="Node" parent="Componentes" unique_id=1003894770]
+script = ExtResource("5_tvou6")
+
+[node name="DeteccionJugador" type="Area3D" parent="." unique_id=2054889738]
+
+[node name="ColisionDeteccion" type="CollisionShape3D" parent="DeteccionJugador" unique_id=1225320304]
+shape = SubResource("SphereShape3D_tcfah")

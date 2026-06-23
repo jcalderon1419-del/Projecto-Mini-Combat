@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://0kwpsxcy4prn"]
+
+[ext_resource type="Script" uid="uid://csqw8t6pvd4me" path="res://scripts/jugador/Player.gd" id="1_joxgv"]
+[ext_resource type="Script" uid="uid://cv62n1dttexpp" path="res://scripts/jugador/PlayerCamera.gd" id="2_xjxkw"]
+[ext_resource type="Script" uid="uid://c00iybsspqsuj" path="res://scripts/jugador/PlayerHealth.gd" id="3_4thh8"]
+[ext_resource type="Script" uid="uid://dqnxe47johrmy" path="res://scripts/jugador/PlayerStats.gd" id="4_dp2w7"]
+[ext_resource type="Script" uid="uid://doexund6qti2g" path="res://scripts/jugador/PlayerMovement.gd" id="5_g71mb"]
+[ext_resource type="Script" uid="uid://mi0tebtp2sfn" path="res://scripts/armas/WeaponManager.gd" id="6_xjxkw"]
+[ext_resource type="PackedScene" uid="uid://ua8a7uao0ns1" path="res://escenas/ui/HUD.tscn" id="7_4thh8"]
+[ext_resource type="PackedScene" uid="uid://b1hxlw7paihoa" path="res://escenas/menus/PauseMenu.tscn" id="8_dp2w7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tcfah"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_eg36x"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=899380186 groups=["jugador"]]
+script = ExtResource("1_joxgv")
+
+[node name="Colision" type="CollisionShape3D" parent="." unique_id=1331800281]
+shape = SubResource("CapsuleShape3D_tcfah")
+
+[node name="Modelo" type="Node3D" parent="." unique_id=1281141677]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Modelo" unique_id=1215913333]
+mesh = SubResource("CapsuleMesh_eg36x")
+
+[node name="CamaraRig" type="Node3D" parent="." unique_id=1333300810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CamaraRig" unique_id=657830382]
+current = true
+script = ExtResource("2_xjxkw")
+
+[node name="PuntoDisparo" type="Marker3D" parent="." unique_id=941428512]
+
+[node name="Componentes" type="Node3D" parent="." unique_id=290777996]
+
+[node name="Salud" type="Node" parent="Componentes" unique_id=382558028]
+script = ExtResource("3_4thh8")
+
+[node name="Stats" type="Node" parent="Componentes" unique_id=419190205]
+script = ExtResource("4_dp2w7")
+
+[node name="Movimiento" type="Node" parent="Componentes" unique_id=1726117377]
+script = ExtResource("5_g71mb")
+
+[node name="Armas" type="Node3D" parent="." unique_id=434561851]
+script = ExtResource("6_xjxkw")
+
+[node name="HUD" parent="." unique_id=1091476751 instance=ExtResource("7_4thh8")]
+
+[node name="PauseMenu" parent="." unique_id=1838587971 instance=ExtResource("8_dp2w7")]

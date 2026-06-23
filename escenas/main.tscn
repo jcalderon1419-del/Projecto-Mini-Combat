@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://0lxgng1xoeim"]
+
+[ext_resource type="Script" uid="uid://3lbcjimfrpld" path="res://scripts/managers/Main.gd" id="1_a8p2b"]
+[ext_resource type="Script" uid="uid://da0jlge5q6qcu" path="res://scripts/managers/GameManager.gd" id="2_o8odp"]
+[ext_resource type="Script" uid="uid://d3bsqdpqha3xh" path="res://scripts/managers/SaveManager.gd" id="3_68mvh"]
+[ext_resource type="Script" uid="uid://bkjwbw5jurkg4" path="res://scripts/managers/AudioManager.gd" id="4_lyxkq"]
+[ext_resource type="Script" uid="uid://cswvysdyauje8" path="res://scripts/managers/SettingsManager.gd" id="5_dg7ii"]
+[ext_resource type="Script" uid="uid://doq7dx2fr0217" path="res://scripts/managers/InputManager.gd" id="6_woaio"]
+[ext_resource type="Script" uid="uid://d1wfq2hq0w2l1" path="res://scripts/armas/DamageSystem.gd" id="7_o8odp"]
+
+[node name="Main" type="Node" unique_id=1659773395]
+script = ExtResource("1_a8p2b")
+
+[node name="GameManager" type="Node" parent="." unique_id=808237891]
+script = ExtResource("2_o8odp")
+
+[node name="SaveManager" type="Node" parent="." unique_id=1898701045]
+script = ExtResource("3_68mvh")
+
+[node name="AudioManager" type="Node" parent="." unique_id=541803021]
+script = ExtResource("4_lyxkq")
+
+[node name="SettingsManager" type="Node" parent="." unique_id=1175070817]
+script = ExtResource("5_dg7ii")
+
+[node name="InputManager" type="Node" parent="." unique_id=2032531925]
+script = ExtResource("6_woaio")
+
+[node name="DamageSystem" type="Node" parent="." unique_id=1016520431]
+script = ExtResource("7_o8odp")

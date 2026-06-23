@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://4c7sbpmb51h4"]
+
+[ext_resource type="Script" uid="uid://co178rdy4ktxf" path="res://scripts/enemigos/EnemySpawner.gd" id="1_4rrrn"]
+[ext_resource type="PackedScene" uid="uid://0kwpsxcy4prn" path="res://escenas/jugador/Player.tscn" id="1_wn83s"]
+
+[sub_resource type="Environment" id="Environment_wn83s"]
+background_mode = 1
+background_color = Color(0.5294118, 0.80784315, 0.92156863, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[node name="TestMap" type="Node3D" unique_id=211270476]
+
+[node name="Mundo" type="Node3D" parent="." unique_id=145726841]
+
+[node name="Suelo" type="CSGBox3D" parent="Mundo" unique_id=1531453315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88817567, -0.0095772445, 0.49117458)
+use_collision = true
+size = Vector3(100, 0.5, 100)
+
+[node name="Paredes" type="Node3D" parent="Mundo" unique_id=637364172]
+
+[node name="ParedNorte" type="CSGBox3D" parent="Mundo/Paredes" unique_id=812877938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -50)
+use_collision = true
+size = Vector3(100, 8, 2)
+
+[node name="ParedSur" type="CSGBox3D" parent="Mundo/Paredes" unique_id=585169295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 50)
+use_collision = true
+size = Vector3(100, 8, 2)
+
+[node name="ParedEste" type="CSGBox3D" parent="Mundo/Paredes" unique_id=1984253790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 4, 0)
+use_collision = true
+size = Vector3(2, 8, 100)
+
+[node name="ParedOeste" type="CSGBox3D" parent="Mundo/Paredes" unique_id=2133649001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 4, 0)
+use_collision = true
+size = Vector3(2, 8, 100)
+
+[node name="Obstaculos" type="Node3D" parent="Mundo" unique_id=495263907]
+
+[node name="Iluminacion" type="Node3D" parent="." unique_id=1666881728]
+
+[node name="SkyLight" type="DirectionalLight3D" parent="Iluminacion" unique_id=1633771340]
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="AmbientLight" type="WorldEnvironment" parent="Iluminacion" unique_id=1706623723]
+environment = SubResource("Environment_wn83s")
+
+[node name="Spawns" type="Node3D" parent="." unique_id=1324994576]
+
+[node name="SpawnJugador" type="Marker3D" parent="Spawns" unique_id=112274804]
+
+[node name="Sistemas" type="Node3D" parent="." unique_id=883092737]
+
+[node name="SpawnEnemigos" type="Node3D" parent="Sistemas" unique_id=2136542500]
+script = ExtResource("1_4rrrn")
+
+[node name="Player" parent="." unique_id=475476917 instance=ExtResource("1_wn83s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

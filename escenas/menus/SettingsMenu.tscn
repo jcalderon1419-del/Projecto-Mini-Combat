@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cpk5ylinnps86"]
+
+[node name="SettingsMenu" type="Control" unique_id=2036088851]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=390362348]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Titulo" type="Label" parent="Fondo" unique_id=1065514557]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Opciones" type="VBoxContainer" parent="Fondo" unique_id=1290967748]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ContenedorMusica" type="HBoxContainer" parent="Fondo/Opciones" unique_id=1100150831]
+layout_mode = 2
+
+[node name="LabelMusica" type="Label" parent="Fondo/Opciones/ContenedorMusica" unique_id=2105755085]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="Fondo/Opciones/ContenedorMusica" unique_id=931201128]
+layout_mode = 2
+
+[node name="ContenedorEfectos" type="HBoxContainer" parent="Fondo/Opciones" unique_id=162274805]
+layout_mode = 2
+
+[node name="LabelEfectos" type="Label" parent="Fondo/Opciones/ContenedorEfectos" unique_id=625364711]
+layout_mode = 2
+
+[node name="SliderEfectos" type="HSlider" parent="Fondo/Opciones/ContenedorEfectos" unique_id=1107582388]
+layout_mode = 2
+
+[node name="ContenedorSensibilidad" type="HBoxContainer" parent="Fondo/Opciones" unique_id=1227909578]
+layout_mode = 2
+
+[node name="LabelSensibilidad" type="Label" parent="Fondo/Opciones/ContenedorSensibilidad" unique_id=1640460585]
+layout_mode = 2
+
+[node name="SliderSensibilidad" type="HSlider" parent="Fondo/Opciones/ContenedorSensibilidad" unique_id=1480326518]
+layout_mode = 2
+
+[node name="BtnVolver" type="Button" parent="Fondo/Opciones" unique_id=1278753132]
+layout_mode = 2
